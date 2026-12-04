@@ -1,0 +1,11 @@
+# id 唯一；name 必须与 package.json 的 name 一致。
+# 所有字段都有默认值，config 可整段省略；下面列出的是可调项。
+- insert:
+    - id: tailnet-keeper
+      name: dsh-tailnet-keeper
+      config:
+        version: latest
+        mode: auto
+        socksPort: 1055
+        httpPort: 1080
+        autoInstall: true

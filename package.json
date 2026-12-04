@@ -1,0 +1,113 @@
+{
+  "name": "dsh-tailnet-keeper",
+  "version": "0.4.3",
+  "description": "在 DSH 里守护 Tailscale：自动装官方静态包、无 root 时走用户态 netstack、掉线自愈，并用 tailnet 工具与本机面板管理登录、设备与 Serve/Funnel。",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "ts-nc": "./scripts/ts-nc.mjs"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "tailscale",
+    "tailnet",
+    "vpn",
+    "proot",
+    "userspace-networking",
+    "remote-access"
+  ],
+  "license": "MIT",
+  "author": "YG",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YG/dsh-tailnet-keeper"
+  },
+  "homepage": "https://github.com/YG/dsh-tailnet-keeper#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0",
+    "node": ">=20.11"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "tailscale",
+      "en": "tailscale"
+    },
+    "icon": "globe",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "net",
+          "icon": "globe",
+          "panel": "net-status"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "diag",
+          "label": "诊断",
+          "icon": "bug"
+        },
+        {
+          "id": "mend",
+          "label": "修连接",
+          "icon": "wrench"
+        }
+      ],
+      "panels": [
+        {
+          "id": "net-status",
+          "title": "tailscale",
+          "icon": "globe",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ]
+        },
+        {
+          "id": "net-ctrl",
+          "title": "登录与控制",
+          "icon": "account",
+          "placement": [
+            "features"
+          ]
+        },
+        {
+          "id": "net-peers",
+          "title": "设备列表",
+          "icon": "server",
+          "placement": [
+            "features"
+          ]
+        },
+        {
+          "id": "net-serve",
+          "title": "服务入口",
+          "icon": "link",
+          "placement": [
+            "features"
+          ]
+        }
+      ]
+    }
+  }
+}
