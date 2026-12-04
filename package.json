@@ -29,9 +29,9 @@
   "author": "YG",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YG/dsh-tailnet-keeper"
+    "url": "git+https://github.com/Creater-noistm/dsh-tailnet-keeper.git"
   },
-  "homepage": "https://github.com/YG/dsh-tailnet-keeper#readme",
+  "homepage": "https://github.com/Creater-noistm/dsh-tailnet-keeper#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -109,5 +109,8 @@
         }
       ]
     }
+  },
+  "bugs": {
+    "url": "https://github.com/Creater-noistm/dsh-tailnet-keeper/issues"
   }
 }
