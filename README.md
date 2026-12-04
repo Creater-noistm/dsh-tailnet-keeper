@@ -17,7 +17,22 @@
 
 ## 安装
 
-从市场（收录后）：
+一条命令（不需要先克隆仓库）：
+
+```sh
+curl -fL -o /tmp/dsh-tailnet-keeper.tgz \
+  https://github.com/Creater-noistm/dsh-tailnet-keeper/releases/latest/download/dsh-tailnet-keeper.tgz
+dsh plugin --profile web add /tmp/dsh-tailnet-keeper.tgz
+```
+
+装了 GitHub CLI 的话等价于：
+
+```sh
+gh release download --repo Creater-noistm/dsh-tailnet-keeper --pattern 'dsh-tailnet-keeper.tgz' --dir /tmp
+dsh plugin --profile web add /tmp/dsh-tailnet-keeper.tgz
+```
+
+从 npm（发布后）：
 
 ```sh
 dsh plugin --profile web add dsh-tailnet-keeper
@@ -47,7 +62,7 @@ dsh plugin --profile web add /path/to/dsh-tailnet-keeper
     autoInstall: true        # 缺二进制时自动下载
     runtimeDir: ""           # 默认 <插件目录>/.runtime
     stateDir: ""             # 默认 <runtimeDir>/state
-    socketPath: ""           # 默认 <stateDir>/tailscaled.sock
+    socketPath: ""           # 默认 /var/run/tailscale/tailscaled.sock（留空则不传 --socket）
     tailscaleBin: ""         # 指定现成的 tailscale
     tailscaledBin: ""
 ```
